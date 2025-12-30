@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economic Trend Forecasting</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Economic Trend Forecasting</h1>
+            <p class="subtitle">Advanced Analytics & Predictive Modeling</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-box">
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+                <label for="fileInput" class="upload-label">
+                    <span class="upload-icon">↑</span>
+                    <span>Upload Dataset (CSV/Excel)</span>
+                </label>
+                <div id="fileInfo" class="file-info"></div>
+            </div>
+        </div>
+
+        <div id="controlPanel" class="control-panel" style="display: none;">
+            <div class="control-group">
+                <label>Country</label>
+                <select id="countrySelect">
+                    <option value="">All Countries</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>Indicator</label>
+                <select id="indicatorSelect"></select>
+            </div>
+
+            <div class="control-group">
+                <label>Forecast Years: <span id="yearValue">5</span></label>
+                <input type="range" id="yearSlider" min="1" max="20" value="5">
+            </div>
+
+            <div class="button-group">
+                <button id="edaBtn" class="btn btn-primary">Run EDA</button>
+                <button id="forecastBtn" class="btn btn-primary">Generate Forecast</button>
+                <button id="compareCountriesBtn" class="btn btn-secondary">Compare Countries</button>
+                <button id="compareIndicatorsBtn" class="btn btn-secondary">Compare Indicators</button>
+            </div>
+        </div>
+
+        <div id="resultsSection" class="results-section" style="display: none;">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="charts">Charts</button>
+                <button class="tab-btn" data-tab="eda">EDA Summary</button>
+                <button class="tab-btn" data-tab="correlation">Correlation</button>
+            </div>
+
+            <div class="tab-content active" id="charts">
+                <div class="chart-container">
+                    <canvas id="mainChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+
+            <div class="tab-content" id="eda">
+                <div class="summary-grid" id="summaryGrid"></div>
+            </div>
+
+            <div class="tab-content" id="correlation">
+                <div class="chart-container">
+                    <canvas id="heatmapChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="compareModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle">Select Items to Compare</h2>
+                <div id="modalBody"></div>
+                <button id="modalConfirm" class="btn btn-primary">Compare</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
